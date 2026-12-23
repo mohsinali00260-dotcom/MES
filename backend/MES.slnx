@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MES.Domain/MES.Domain.csproj" />
+    <Project Path="src/MES.Application/MES.Application.csproj" />
+    <Project Path="src/MES.Endpoints/MES.Endpoints.csproj" />
+    <Project Path="src/MES.Infrastructure/MES.Infrastructure.csproj" />
+    <Project Path="src/MES.Api/MES.Api.csproj" />
+    <Project Path="src/MES.EdgeGateway/MES.EdgeGateway.csproj" />
+    <Project Path="../mobile/MES.Client/MES.Client.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MES.Tests/MES.Tests.csproj" />
+    <Project Path="tests/MES.IntegrationTests/MES.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,10 @@
+bin/
+obj/
+node_modules/
+dist/
+*.user
+.env
+deploy/.env
+gateway-buffer/
+/.vs/
+**/.vs/

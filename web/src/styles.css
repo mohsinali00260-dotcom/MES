@@ -1,0 +1,41 @@
+:root { --bg:#f4f6f8; --panel:#fff; --ink:#1c2733; --muted:#66788a; --line:#dbe2e8; --accent:#1565c0; }
+* { box-sizing: border-box }
+body { margin:0; font:14px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--ink) }
+h1 { font-size:20px; margin:0 } h2 { font-size:16px }
+button { background:var(--accent); color:#fff; border:0; border-radius:6px; padding:9px 14px; cursor:pointer; font:inherit }
+button:disabled { opacity:.5 }
+button.secondary { background:#e7ecf1; color:var(--ink) }
+button.link { background:none; color:var(--accent); padding:4px 6px }
+input,select,textarea { font:inherit; padding:8px; border:1px solid var(--line); border-radius:6px; background:#fff; width:100% }
+.shell { display:flex; min-height:100vh }
+nav { width:210px; background:#10243a; color:#cfdbe8; display:flex; flex-direction:column; padding:14px 10px; gap:2px; position:sticky; top:0; height:100vh; overflow:auto }
+nav strong { color:#fff; font-size:20px; padding:0 10px 12px }
+nav a { color:inherit; text-decoration:none; padding:8px 10px; border-radius:6px }
+nav a.active { background:var(--accent); color:#fff }
+.me { margin-top:auto; padding:10px; display:flex; flex-direction:column; gap:8px }
+main { flex:1; padding:22px; min-width:0 }
+.toolbar { display:flex; gap:12px; align-items:center; margin-bottom:14px; flex-wrap:wrap }
+.toolbar h1 { margin-right:auto } .toolbar input { width:220px }
+.table { overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:10px }
+table { width:100%; border-collapse:collapse } th,td { padding:9px 12px; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap }
+th { color:var(--muted); font-weight:600 } td.actions { text-align:right } .empty { text-align:center; color:var(--muted) }
+.pager { display:flex; gap:12px; justify-content:flex-end; align-items:center; margin-top:10px }
+.backdrop { position:fixed; inset:0; background:#0006; display:grid; place-items:center; z-index:10; padding:12px }
+.modal { background:var(--panel); border-radius:12px; padding:20px; width:460px; max-width:100%; max-height:92vh; overflow:auto }
+.form { display:flex; flex-direction:column; gap:10px } .form label span { display:block; color:var(--muted); margin-bottom:3px }
+.form label.check { display:flex; gap:8px; align-items:center; flex-direction:row-reverse; justify-content:flex-end } .form label.check input { width:auto }
+.buttons { display:flex; gap:8px; margin-top:6px }
+.error { color:#b3261e; background:#fdecea; padding:8px 10px; border-radius:6px }
+.login { max-width:380px; margin:10vh auto; background:var(--panel); padding:28px; border-radius:12px; border:1px solid var(--line) }
+.login h1 { margin-bottom:18px }
+.badge { padding:2px 8px; border-radius:99px; background:#e7ecf1; font-size:12px; font-weight:600 }
+.Running,.Completed,.Pass,.Approved,.InProgress,.Closed { background:#dcf3e1; color:#1b6e33 }
+.Idle,.Paused,.Planned,.Pending,.Warning,.Assigned { background:#fff1d6; color:#8a5a00 }
+.Stopped,.Cancelled,.Fail,.Rejected,.Critical,.Open { background:#fdded9; color:#a1261b }
+.Maintenance,.Released { background:#dde9fb; color:#14509b }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:12px; margin-bottom:16px }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px } .card b { font-size:28px; display:block } .card small { color:var(--muted) }
+.tabs { display:flex; gap:4px; margin-bottom:14px; flex-wrap:wrap } .tabs button { background:#e7ecf1; color:var(--ink) } .tabs button.on { background:var(--accent); color:#fff }
+.bar { height:8px; background:#e7ecf1; border-radius:9px; overflow:hidden } .bar i { display:block; height:100%; background:var(--accent) }
+.filters { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px } .filters label { min-width:150px; color:var(--muted) }
+@media (max-width:760px) { .shell { flex-direction:column } nav { position:static; width:auto; height:auto; flex-direction:row; flex-wrap:wrap } nav strong { padding:6px } .me { margin:0 0 0 auto; flex-direction:row; align-items:center } main { padding:12px } }

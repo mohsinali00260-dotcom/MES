@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="../../src/MES.Endpoints/MES.Endpoints.csproj" />
+    <ProjectReference Include="../../../mobile/MES.Client/MES.Client.csproj" />
+  </ItemGroup>
+</Project>

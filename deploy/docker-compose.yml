@@ -1,0 +1,26 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SQL_PASSWORD:?set SQL_PASSWORD}
+    volumes: [ "sqldata:/var/opt/mssql" ]
+    restart: unless-stopped
+  api:
+    build: { context: ../backend, dockerfile: ../deploy/api.Dockerfile }
+    environment:
+      # Use a dedicated least-privilege SQL login instead of sa in production.
+      ConnectionStrings__Mes: "Server=db;Database=Mes;User Id=sa;Password=${SQL_PASSWORD};TrustServerCertificate=True"
+      Jwt__Key: ${JWT_KEY:?set JWT_KEY}
+      Ingestion__ApiKey: ${INGESTION_API_KEY}
+      Seed__AdminEmail: ${ADMIN_EMAIL}
+      Seed__AdminPassword: ${ADMIN_PASSWORD}
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+    depends_on: [ db ]
+    restart: unless-stopped   # also covers SQL Server still starting on first run
+  web:
+    build: { context: ../web, dockerfile: ../deploy/web.Dockerfile, additional_contexts: { deploy: . } }
+    ports: [ "127.0.0.1:8080:80" ]
+    depends_on: [ api ]
+    restart: unless-stopped
+volumes: { sqldata: {} }
